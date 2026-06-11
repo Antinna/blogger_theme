@@ -1,6 +1,6 @@
 name: blogger_theme
 description: A lightweight standalone Dart library to design Blogger themes with Jaspr-like syntax.
-version: 1.0.0
+version: 2.0.0
 documentation: https://github.com/antinna/blogger_theme
 # -----------------------------------------------------------------------------
 # Metadata for pub.dev
@@ -28,7 +28,6 @@ environment:
 
 dependencies:
   path:
-  web:
 
 dev_dependencies:
   lints:

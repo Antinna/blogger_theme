@@ -43,7 +43,7 @@ Add `blogger_theme` to your project's `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  blogger_theme: ^1.0.0
+  blogger_theme: ^2.0.0
 ```
 
 ---

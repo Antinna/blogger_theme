@@ -2,6 +2,8 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 import 'core.dart';
 
+/// Evaluates and compiles local frontend client Dart files into
+/// layout-embedded minified JavaScript tags smoothly.
 class BClientScript extends Component {
   final String scriptPath;
 
@@ -11,15 +13,14 @@ class BClientScript extends Component {
   Iterable<Component> build() {
     // This will be handled during the rendering process or by a pre-processor.
     // For simplicity, we can make it a DomComponent that we populate later.
-    return [
-      _CompiledScript(scriptPath)
-    ];
+    return [_CompiledScript(scriptPath)];
   }
 }
 
 class _CompiledScript extends DomComponent {
   final String scriptPath;
-  _CompiledScript(this.scriptPath) : super('script', attributes: {'type': 'text/javascript'});
+  _CompiledScript(this.scriptPath)
+    : super('script', attributes: {'type': 'text/javascript'});
 
   @override
   Iterable<Component> build() {
@@ -52,7 +53,7 @@ class _CompiledScript extends DomComponent {
 
       return File(outFile).readAsStringSync();
     } finally {
-      // tempDir.deleteSync(recursive: true); // Keep it for now if debugging
+      tempDir.deleteSync(recursive: true); // Keep it for now if debugging
     }
   }
 }

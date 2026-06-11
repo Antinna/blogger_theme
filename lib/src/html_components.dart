@@ -1,5 +1,8 @@
 import 'core.dart';
 
+
+/// Renders the root HTML container node embedded with mandatory 
+/// XML namespaces and responsive schema defaults required by modern Blogger layouts.
 class Html extends DomComponent {
   static const Map<String, String> _defaultAttributes = {
     // if they are not specified we will default to these values for better compatibility
@@ -41,24 +44,25 @@ class Html extends DomComponent {
     return merged;
   }
 }
-
+/// Renders the document header container node template (`<head>`).
 class Head extends DomComponent {
   Head({Iterable<Component>? children}) : super('head', children: children);
 }
-
+/// Renders the document main body layout surface container node (`<body>`).
 class Body extends DomComponent {
   Body({Iterable<Component>? children}) : super('body', children: children);
 }
 
+/// Renders document display title nodes inside headers (`<title>`).
 class Title extends DomComponent {
   Title({Iterable<Component>? children}) : super('title', children: children);
 }
-
+/// Renders a generic block division container structural node (`<div>`).
 class Div extends DomComponent {
   Div({Map<String, String>? attributes, Iterable<Component>? children})
     : super('div', attributes: attributes, children: children);
 }
-
+/// Renders target browser scripting assets natively (`<script>`).
 class Script extends DomComponent {
   Script({String? src, String? type, String? content})
     : super(
@@ -70,16 +74,19 @@ class Script extends DomComponent {
         children: content != null ? [Text(content)] : null,
       );
 }
-
-// Helper for expr: attributes
+/// Transforms target attribute pairs smoothly to seed native `expr:` properties.
+/// Helper for expr: attributes
 Map<String, String> expr(Map<String, String> attributes) {
   return attributes.map((key, value) => MapEntry('expr:$key', value));
 }
 
+/// Utility workspace context model wrapper to generate dynamic layout attribute expressions.
 class Expr {
+  const Expr._();
+  /// Formats explicit string targets directly into valid compiler expressions (`expr:key="value"`).
   static Map<String, String> attr(String key, String value) => {
     'expr:$key': value,
   };
-
+/// Synthesizes dictionary keys directly to point to Blogger engine layout variables.
   static String get(String value) => 'data:$value';
 }
