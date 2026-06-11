@@ -14,11 +14,11 @@ Instead of manually editing massive, error-prone XML files spanning thousands of
 
 ## Features
 
-* **Jaspr-Inspired Syntax:** Construct layouts smoothly using a declarative, component-driven architecture (`Component`, `DomComponent`, `Text`).
-* **Strict XML-Safe Renderer:** Auto-escapes standard XML characters (`&`, `<`, `>`, `"`, `'`) and cleanly sanitizes unsafe XML 1.0 control characters.
-* **Zero Heavy Web Dependencies:** Built entirely using pure Dart core constructs—no browser runtime engines or heavy UI shells required.
-* **Blogger Layout Optimization:** Native semantic wrappers for structured Blogger syntax components (`<b:section>`, `<b:widget>`, `<b:loop>`, `<b:if>`) configured with modern version-3 schema defaults.
-* **AOT Script Compilation Support:** Compiles local companion frontend Dart files into layout-embedded minified JavaScript inline structures smoothly.
+- **Jaspr-Inspired Syntax:** Construct layouts smoothly using a declarative, component-driven architecture (`Component`, `DomComponent`, `Text`).
+- **Strict XML-Safe Renderer:** Auto-escapes standard XML characters (`&`, `<`, `>`, `"`, `'`) and cleanly sanitizes unsafe XML 1.0 control characters.
+- **Zero Heavy Web Dependencies:** Built entirely using pure Dart core constructs—no browser runtime engines or heavy UI shells required.
+- **Blogger Layout Optimization:** Native semantic wrappers for structured Blogger syntax components (`<b:section>`, `<b:widget>`, `<b:loop>`, `<b:if>`) configured with modern version-3 schema defaults.
+- **AOT Script Compilation Support:** Compiles local companion frontend Dart files into layout-embedded minified JavaScript inline structures smoothly.
 
 ---
 
@@ -127,6 +127,9 @@ void main() {
   final String productionXml = theme.generate();
 
   print(productionXml);
+ // <!-- or if dart:io -->
+
+  // File('build/blogger/theme.xml').writeAsStringSync(theme.generate());
 }
 ```
 
