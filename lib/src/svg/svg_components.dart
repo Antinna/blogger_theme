@@ -1,5 +1,6 @@
 import '../core.dart';
 
+/// A root SVG element containing vector graphic children.
 class Svg extends DomComponent {
   Svg({
     String? viewBox,
@@ -29,6 +30,7 @@ class Svg extends DomComponent {
        );
 }
 
+/// An SVG path element with a drawing command string.
 class Path extends DomComponent {
   Path({
     required String d,
@@ -44,6 +46,7 @@ class Path extends DomComponent {
   Iterable<Component> build() => [];
 }
 
+/// An SVG rectangle element.
 class Rect extends DomComponent {
   Rect({
     String? x,
@@ -74,6 +77,7 @@ class Rect extends DomComponent {
   Iterable<Component> build() => [];
 }
 
+/// An SVG circle element.
 class Circle extends DomComponent {
   Circle({
     required String cx,
@@ -98,6 +102,7 @@ class Circle extends DomComponent {
   Iterable<Component> build() => [];
 }
 
+/// An SVG line element.
 class Line extends DomComponent {
   Line({
     required String x1,
@@ -124,6 +129,7 @@ class Line extends DomComponent {
   Iterable<Component> build() => [];
 }
 
+/// An SVG polygon element.
 class Polygon extends DomComponent {
   Polygon({
     required String points,
@@ -144,6 +150,7 @@ class Polygon extends DomComponent {
   Iterable<Component> build() => [];
 }
 
+/// An SVG polyline element.
 class Polyline extends DomComponent {
   Polyline({
     required String points,
@@ -164,6 +171,7 @@ class Polyline extends DomComponent {
   Iterable<Component> build() => [];
 }
 
+/// An SVG ellipse element.
 class Ellipse extends DomComponent {
   Ellipse({
     required String cx,
@@ -190,6 +198,7 @@ class Ellipse extends DomComponent {
   Iterable<Component> build() => [];
 }
 
+/// An SVG group element that can contain other SVG shapes.
 class G extends DomComponent {
   G({
     String? fill,

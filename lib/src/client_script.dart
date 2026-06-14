@@ -2,6 +2,10 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 import 'core.dart';
 
+/// Loads a Dart script from disk and compiles it to JavaScript at render time.
+///
+/// The script source is expected to be a valid Dart file and will be compiled
+/// using the Dart SDK before rendering.
 class const BClientScript(final String scriptPath, {final bool? contentInCDATA})
     extends Component {
   @override
@@ -12,6 +16,7 @@ class const BClientScript(final String scriptPath, {final bool? contentInCDATA})
   }
 }
 
+/// Internal helper that compiles a Dart script into a browser-ready JS [script] node.
 class const _CompiledScript(
   final String scriptPath, {
   final bool? contentInCDATA,
@@ -29,6 +34,7 @@ class const _CompiledScript(
     ];
   }
 
+  /// Compiles the Dart file at [path] to JavaScript and returns the output.
   String _compileDartToJs(String path) {
     var fullPath = p.absolute(path);
     if (!File(fullPath).existsSync()) {

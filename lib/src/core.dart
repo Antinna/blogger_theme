@@ -1,15 +1,21 @@
+/// A node in the Blogger theme component tree.
+///
+/// All renderable objects in this package implement [Component].
 abstract class const Component() {
   Iterable<Component> build();
 }
 
+/// A text node that is rendered with optional XML escaping.
 class const Text(final String value, {final bool escape = true})
     extends Component {
   @override
   Iterable<Component> build() => [];
 }
 
+/// A raw text node that disables XML escaping.
 class const RawText(super.value, {super.escape = false}) extends Text;
 
+/// A DOM-like element with a tag, attributes, and child components.
 class const DomComponent(
   final String tag, {
   final Map<String, String>? attributes,
@@ -19,12 +25,14 @@ class const DomComponent(
   Iterable<Component> build() => children ?? [];
 }
 
+/// A wrapper for grouping components without introducing a DOM tag.
 class const Fragment({required final Iterable<Component> children})
     extends Component {
   @override
   Iterable<Component> build() => children;
 }
 
+/// Escapes XML reserved characters in text content.
 String _escapeXml(String text) {
   var sb = StringBuffer();
   for (var i = 0; i < text.length; i++) {
@@ -59,6 +67,7 @@ String _escapeXml(String text) {
   return sb.toString();
 }
 
+/// Renders a [Component] tree to an XML string.
 class Renderer {
   String render(Component component) {
     var sb = StringBuffer();
@@ -97,6 +106,7 @@ class Renderer {
   }
 }
 
+/// Converts string literals into [Text] components.
 extension StringAsComponent on String {
   Component get component => Text(this);
 }
