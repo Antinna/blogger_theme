@@ -1,0 +1,14 @@
+```
+<!-- 1. Open the trapped textarea using escaped entity -->
+  &lt;textarea id=&#39;template_widgets_js&#39; disabled=&#39;disabled&#39; readonly=&#39;readonly&#39; hidden=&#39;hidden&#39; aria-hidden=&#39;true&#39; class=&#39;notranslate&#39;&gt;
+
+  <!-- 2. Blogger finds this tag, dumps scripts HERE, and outputs its own dummy </body> -->
+  </body>
+
+  <!-- 3. Close the trapped textarea -->
+  &lt;/textarea&gt;
+
+  <!-- 4. THIS IS THE REAL CLOSING TAG FOR THE DOM -->
+  &lt;/body&gt;
+</html>
+```
