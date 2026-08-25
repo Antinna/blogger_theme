@@ -1,6 +1,8 @@
 # Changelog
 
 ## 6.0.0
+
+- **Major API changes**: This release introduces breaking changes; code written for previous versions will not work with this update.
 - Ongoing improvements and maintenance.
 - Reduced iterable component boilerplate: use `[]` for iterable components and `{}` for map components; declaration position no longer matters.
 

@@ -20,6 +20,7 @@ It removes the need to write raw Blogger template XML by hand and provides reusa
 
 - **Declarative theme authoring** in Dart using `Component`, `DomComponent`, and `Text`.
 - **Pure Dart implementation** with a small set of runtime dependencies and no UI framework dependency.
+- **Flexible argument order** for DOM helpers: pass the children list or the attribute map first, such as `div([child])`, `div({'class': 'content'}, [child])`, or `div([child], {'class': 'content'})`.
 - **Safe XML rendering** for Blogger templates, including escaping special characters and filtering XML 1.0 control characters.
 - **Blogger-native helpers** for sections, widgets, conditionals, loops, includes, and template fragments.
 - **Client script support** with `BClientScript` for Dart-to-JS inline script injection.
@@ -198,7 +199,7 @@ void main() {
       ),
 
       // For AMP compliance, keep the CSS string empty ("") and put custom CSS
-      // in a style element with the `amp-custom` attribute (limit 50 KB).
+      // in a style element with the `amp-custom` attribute (limit 50 KB). and amp-script can't exceed 10000 bytes
       BIf(
          false.toString(),
         [
